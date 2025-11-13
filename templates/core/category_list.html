@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Super Article</title>
+    {% load static %}
+    
+</head>
+<body>
+    <div class="content-wrapper">
+        <div class="article-sidebar">
+            <h1>Nos Derniers Articles</h1>
+            <div class="articles-wrapper">
+                {% for c in categories %}
+                <div class="article-item">
+                    <img src="{{ c.image.url }}" alt="Description image 1">
+                    <h2>{{ c.title }}</h2>
+                    <p>Découvrez notre collection de meubles au design épuré et contemporain.</p>
+                </div>
+                {% endfor %}
+               
+            </div>
+        </div>
+    
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+/* static/css/style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Aligne le contenu en haut */
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.main-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 90%;
+    max-width: 900px; /* Limite la largeur du conteneur principal */
+    text-align: center; /* Centre le titre principal */
+}
+
+.main-container h1 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.articles-wrapper {
+    display: flex;
+    flex-direction: column; /* Organise les articles verticalement */
+    gap: 25px; /* Espacement entre les articles */
+}
+
+.article-item {
+    display: flex;
+    flex-direction: column; /* Image et titre empilés */
+    align-items: center; /* Centre horizontalement l'image et le titre */
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.article-item:hover {
+    transform: translateY(-5px); /* Petit effet au survol */
+}
+
+.article-item img {
+    max-width: 100%;
+    height: auto; /* Maintient le ratio d'aspect */
+    border-radius: 4px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.article-item h2 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+.article-item p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 20px;
+    }
+
+    .main-container h1 {
+        font-size: 2em;
+    }
+
+    .article-item h2 {
+        font-size: 1.5em;
+    }
+}
+    </style>
+</body>
+</html>

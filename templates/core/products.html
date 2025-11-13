@@ -1,0 +1,459 @@
+{% load static %}
+{% block content  %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+   
+    <title>Document</title>
+</head>
+<body>
+    
+    <!-- Start Popular Product -->
+    <div class="products-section-container">
+        <div class="container"> <h2 class="products-section-title">Nos Produits Phares</h2>
+            
+            <div class="products-grid">
+                {% for p in produits %}
+                <div class="product-item">
+                    <a href="{% url 'userauths:sign_up' %}"  class="product-link">   
+                        <img src="{{ p.image.url }}" alt="Produit 1">
+                        <h3>{{ p.title }}</h3>
+                        <p class="product-price">{{ p.price }}</p>
+
+                     
+                    </a>
+                    <button class="add-to-cart-btn">Ajouter au panier</button>
+                </div>
+                {% endfor %}
+            </div>
+
+           
+
+            </div>
+        </div>
+    </div>
+    <br> <br><br><br><br>
+   
+    <div class="why-choose-section">
+        <div class="container">
+            <div class="row justify-content-between">
+                <div class="col-lg-6">
+                    <h2 class="section-title">Why Choose Us</h2>
+                    <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
+
+                    <div class="row my-5">
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{% static 'images/return.svg' %}" alt="Image" class="imf-fluid">
+                                </div>
+                                <h3>Fast &amp; Free Shipping</h3>
+                                <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{% static 'images/return.svg' %}" alt="Image" class="imf-fluid">
+                                </div>
+                                <h3>Easy to Shop</h3>
+                                <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{% static 'images/return.svg' %}" alt="Image" class="imf-fluid">
+                                </div>
+                                <h3>24/7 Support</h3>
+                                <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{% static 'images/return.svg' %}" alt="Image" class="imf-fluid">
+                                </div>
+                                <h3>Hassle Free Returns</h3>
+                                <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                
+               
+
+            </div>
+        </div>
+    </div>
+<!-- End Popular Product -->
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+ /* Add to your static/css/style.css */
+
+.products-section-container {
+    position: relative;
+    top: 750px;
+    left: 15%;
+    padding: 60px 0; /* Add some vertical spacing around the section */
+    background-color: #f8f8f8; /* Light background for the section */
+    text-align: center; /* Center the section title */
+   
+  
+}
+
+.products-section-title {
+    font-size: 2.8em;
+    color: #333;
+    margin-bottom: 40px;
+    position: relative; /* For potential underline effect */
+    display: inline-block; /* Allows margins to apply correctly for centering */
+}
+
+/* Optional: Underline effect for title */
+.products-section-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #007bff;
+    border-radius: 2px;
+}
+
+/* In your static/css/style.css file */
+
+/* --- Essential Flexbox for the row --- */
+.products-grid {
+    
+    display: flex; /* Activates Flexbox on this container */
+    flex-wrap: wrap; /* Allows items to wrap to the next line if they don't fit in a single row */
+    justify-content: center; /* Horizontally centers the items in the row if there's extra space */
+    gap: 30px; /* Adds space between the product items (both horizontally and vertically) */
+    max-width: 1200px; /* Optional: Limit the overall width of your product grid */
+    margin: 0 auto; /* Optional: Center the entire product grid on the page */
+}
+
+/* --- Styling for individual product containers --- */
+.product-item {
+    /* flex-basis controls the ideal width of each item before growing/shrinking */
+    /* This calculation aims for 4 items per row on larger screens, considering the 30px gap */
+   
+    flex: 0 0 calc(25% - 22.5px); /* flex-grow: 0, flex-shrink: 0, flex-basis: 25% - adjusted_gap */
+
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+    /* To make content within each product item stack vertically and push the button down */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distributes space, pushing content to top/bottom */
+}
+
+.product-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-item img {
+    max-width: 100%;
+    height: 200px; /* Fixed height for consistent image size */
+    object-fit: contain; /* Ensures the image fits within the fixed height without cropping */
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.product-item h3 {
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 10px;
+    flex-grow: 1; /* Allows the title to take up available space, pushing price/button down */
+}
+
+.product-item .product-price {
+    font-size: 1.3em;
+    color: #007bff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-item .product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.add-to-cart-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    margin-top: auto; /* Pushes the button to the bottom of the card */
+}
+
+.add-to-cart-btn:hover {
+    background-color: #218838;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1200px) {
+    .products-grid {
+        gap: 25px; /* Slightly less gap for smaller screens */
+    }
+    .product-item {
+        flex: 0 0 calc(33.33% - 16.66px); /* 3 items per row */
+        /* (25px gap * 2 gaps) / 3 items = 16.66px adjustment */
+    }
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        gap: 20px;
+    }
+    .product-item {
+        flex: 0 0 calc(50% - 10px); /* 2 items per row */
+        /* (20px gap * 1 gap) / 2 items = 10px adjustment */
+    }
+}
+
+@media (max-width: 576px) {
+    .products-grid {
+        gap: 20px;
+    }
+    .product-item {
+        flex: 0 0 90%; /* 1 item per row, almost full width */
+        margin: 0 auto; /* Center the single item */
+    }
+    .products-section-title {
+        font-size: 2.2em;
+    }
+}
+
+/* --- Why Choose Section --- */
+.why-choose-section {
+    padding: 80px 0; /* Vertical spacing for the section */
+    margin-right: 600px;
+    
+    background-color: #fdfdfd; /* Light background for contrast */
+}
+
+.why-choose-section .container {
+       position: relative;
+       top: 1px;
+       left: 20%;
+       max-width: 1100px;
+       margin: 0 auto;
+       padding: 15px 0; 
+}
+
+/* --- Section Title and Paragraph --- */
+.why-choose-section .section-title {
+    font-size: 2.8em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block; /* Allows vertical alignment for the pseudo-element */
+}
+
+/* Optional: Underline effect for the title */
+.why-choose-section .section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 80px;
+    height: 4px;
+    background-color: #007bff; /* Primary blue color */
+    border-radius: 2px;
+}
+
+.why-choose-section p {
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* --- Feature Grid (row my-5) --- */
+.why-choose-section .row.my-5 {
+    display: flex; /* Activates Flexbox for the inner row of features */
+    flex-wrap: wrap; /* Allows features to wrap to the next line */
+    gap: 30px 0; /* Gap between rows, no horizontal gap (col-6 handles it) */
+    margin-top: 50px !important; /* Overrides Bootstrap's default my-5 for more space */
+    margin-bottom: 50px !important; /* Overrides Bootstrap's default my-5 for more space */
+}
+
+/* --- Individual Feature Blocks --- */
+.why-choose-section .feature {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    height: 100%; /* Ensure features in the same row have equal height */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Aligns content to the top within the feature box */
+}
+
+.why-choose-section .feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.why-choose-section .feature .icon {
+    width: 70px;
+    height: 70px;
+    background-color: #e0f2f7; /* Light blue background for icons */
+    border-radius: 50%; /* Makes the icon container round */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.why-choose-section .feature .icon img {
+    max-width: 60%; /* Adjust icon size within the circle */
+    height: auto;
+    filter: invert(30%) sepia(90%) saturate(1500%) hue-rotate(190deg) brightness(90%); /* Example: color the SVG icon blue */
+}
+
+.why-choose-section .feature h3 {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.why-choose-section .feature p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #777;
+    margin-bottom: 0; /* Remove default paragraph margin */
+}
+
+/* --- Image Wrap --- */
+.why-choose-section .img-wrap {
+    text-align: center;
+    position: relative;
+    padding: 20px; /* Optional padding around the image */
+}
+
+.why-choose-section .img-wrap img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    display: block; /* Remove extra space below image */
+}
+
+/* Optional: Add a decorative element behind the image */
+.why-choose-section .img-wrap::before {
+    content: '';
+    position: absolute;
+    bottom: -20px; /* Adjust as needed */
+    left: 20px; /* Adjust as needed */
+    width: 80%; /* Width of the decorative element */
+    height: 80%; /* Height of the decorative element */
+    background-color: rgba(0, 123, 255, 0.1); /* Light blue transparent color */
+    border-radius: 12px;
+    z-index: -1; /* Send it behind the image */
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .why-choose-section .col-lg-6,
+    .why-choose-section .col-lg-5 {
+        margin-bottom: 40px; /* Add space between columns when stacked */
+    }
+
+    .why-choose-section .section-title {
+        font-size: 2.2em;
+        text-align: center; /* Center title when stacked */
+        width: 100%;
+    }
+
+    .why-choose-section .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .why-choose-section p {
+        text-align: center; /* Center paragraph when stacked */
+    }
+
+    .why-choose-section .img-wrap {
+        padding: 0; /* Remove extra padding on smaller screens */
+    }
+
+    .why-choose-section .img-wrap::before {
+        width: 90%;
+        height: 90%;
+        bottom: -10px;
+        left: 5%;
+        right: 5%;
+        transform: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .why-choose-section {
+        padding: 60px 0;
+    }
+    .why-choose-section .feature {
+        padding: 15px;
+    }
+    .why-choose-section .feature .icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 15px;
+    }
+    .why-choose-section .feature .icon img {
+        max-width: 50%;
+    }
+    .why-choose-section .feature h3 {
+        font-size: 1.2em;
+    }
+    .why-choose-section .feature p {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Bootstrap's col-6 will make them 2 per row by default,
+       but you can override to 1 per row for very small screens if preferred */
+    .why-choose-section .col-6.col-md-6 {
+        flex: 0 0 100%; /* Each feature takes full width */
+        max-width: 100%;
+    }
+}
+
+
+</style>
+</body>
+</html>
+{% endblock content  %}

@@ -1,0 +1,326 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+   
+    <title>Document</title>
+</head>
+<body>
+    <header>    
+        <!-- Start Header/Navigation -->
+		<nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
+
+			<div class="container">
+				<a class="navbar-brand" href="index.html">Furni<span>.</span></a>
+                
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni" aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+                
+				<div class="collapse navbar-collapse" id="navbarsFurni">
+					<ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+						<li class="nav-item active">
+							<a class="nav-link" href="index.html">Home</a>
+						</li>
+						<li><a class="nav-link" href="shop.html">Shop</a></li>
+						<li><a class="nav-link" href="about.html">About us</a></li>
+						<li><a class="nav-link" href="services.html">Services</a></li>
+						<li><a class="nav-link" href="blog.html">Blog</a></li>
+						<li><a class="nav-link" href="contact.html">Contact us</a></li>
+					</ul>
+
+					<ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+						<li><a class="nav-link" href="{% url 'userauths:sign_up' %}"><img src="{% static 'images/user.svg' %}"></a></li>
+						<li><a class="nav-link" href="cart.html"><img src="{% static 'images/cart.svg' %}"></a></li>
+					</ul>
+				</div>
+			</div>
+				
+		</nav>
+		<!-- End Header/Navigation -->
+        
+        <div>
+        
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{message.tags}}"> 
+                        <strong>{{ message }}</strong>
+                    </div>
+                    
+                {% endfor %}
+
+            {% endif %}
+        </div>        
+    </header>
+    
+    {% include "core/search.html" %}
+    
+    <div class="slider-container">
+        <div class="slider-wrapper">
+            <div class="slide">
+                <img src="{% static 'images/menu1.png' %}" alt="Image 1">
+                <div class="slide-caption">Titre de la Diapositive 1</div>
+            </div>
+            <div class="slide">
+                <img src="{% static 'images/intro.png' %}" alt="Image 2">
+                <div class="slide-caption">Titre de la Diapositive 2</div>
+            </div>
+            <div class="slide">
+                <img src="{% static 'images/sofa.png' %}" alt="Image 3">
+                <div class="slide-caption">Titre de la Diapositive 3</div>
+            </div>
+        </div>
+
+        <div class="slider-nav">
+            <button class="nav-button prev">&#10094;</button>
+            <button class="nav-button next">&#10095;</button>
+        </div>
+
+        <div class="slider-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+    
+    <div class="content-wrapper">
+        <div class="article-sidebar">
+            <h1>Nos Derniers Articles</h1>
+            <div class="articles-wrapper">
+                <div class="article-item">
+                    <img src="{% static 'images/sofa.png' %}" alt="Description image 1">
+                    <h2>Meubles Modernes</h2>
+                    <p>Découvrez notre collection de meubles au design épuré et contemporain.</p>
+                </div>
+                <div class="article-item">
+                    <img src="{% static 'images/menu1.png' %}" alt="Description image 2">
+                    <h2>Conseils Déco</h2>
+                    <p>Apprenez à optimiser votre espace avec nos astuces de décoration intérieure.</p>
+                </div>
+                <div class="article-item">
+                    <img src="{% static 'images/intro.png' %}" alt="Description image 3">
+                    <h2>Tendances 2024</h2>
+                    <p>Explorez les couleurs et les matériaux qui feront fureur cette année.</p>
+                </div>
+            </div>
+        </div>
+    
+       
+            {% include "core/products.html" %}
+        
+    </div>
+       
+    
+    <script src="{% static 'js/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        $(document).ready(function() {
+            // Cible chaque alerte Bootstrap générée par le framework de messages de Django
+            // et la fait disparaître après un certain délai.
+            $('.alert').each(function() {
+                var $thisAlert = $(this); // Cache l'élément jQuery pour de meilleures performances
+                var displayTime = 3000; // Temps par défaut de 3 secondes pour la disparition
+
+                // Optionnel : Ajustez le temps si c'est un message d'erreur
+                // Pour cela, Django tagge les messages avec 'error', 'success', etc.
+                if ($thisAlert.hasClass('alert-danger') || $thisAlert.hasClass('error')) { // 'alert-danger' est la classe Bootstrap pour 'error'
+                    displayTime = 5000; // Les messages d'erreur restent 5 secondes
+                }
+
+                setTimeout(function() {
+                    // Utilise la méthode native de Bootstrap pour fermer l'alerte
+                    // Cela déclenche l'animation de fondu et supprime l'élément du DOM
+                    $thisAlert.alert('close');
+                }, displayTime);
+            });
+        });
+    </script>
+
+	<script src="{% static 'js/index.js' %}"></script>
+   
+
+<style>
+
+ 
+ .content-wrapper {
+    display: flex; /* Active Flexbox */
+    justify-content: center; /* Centre le contenu horizontalement */
+    align-items: flex-start; /* Aligne les éléments en haut */
+    gap: 30px; /* Espace entre la barre latérale et le slider */
+    padding: 30px; /* Espacement intérieur */
+    max-width: 1200px; /* Largeur maximale pour le conteneur global */
+    margin: 0 auto; /* Centre le conteneur sur la page */
+}
+
+.article-sidebar {
+    flex: 0 0 300px; /* Ne grandit pas, ne rétrécit pas, a une largeur de base de 300px */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    text-align: center;
+    /* Ajustements pour les articles à l'intérieur */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacement entre les articles dans la sidebar */
+    height: fit-content; /* S'adapte à la hauteur de son contenu */
+}
+
+.article-sidebar h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.article-sidebar .articles-wrapper {
+    display: flex;
+    flex-direction: column; /* Toujours vertical pour les articles */
+    gap: 15px; /* Espacement entre les articles */
+}
+
+.article-sidebar .article-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.article-sidebar .article-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.article-sidebar .article-item h2 {
+    color: #007bff;
+    font-size: 1.2em; /* Plus petit pour la sidebar */
+    margin-bottom: 5px;
+}
+
+.article-sidebar .article-item p {
+    color: #555;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+     
+
+.slider-container {
+
+	position: absolute; /* Positionnement absolu par rapport au parent le plus proche positionné (ici, le body) */
+    top: 22%; /* Déplace le bord supérieur à 50% de la hauteur du parent */
+    left: 70%; /* Déplace le bord gauche à 50% de la largeur du parent */
+    transform: translate(-50%, -50%); 
+    width: 800px; /* Largeur fixe pour le slider */
+	
+    max-width: 90vw; /* Rend le slider un peu réactif */
+    overflow: hidden; /* Cache les diapositives en dehors de la vue */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    background-color: #fff;
+}
+
+.slider-wrapper {
+    display: flex; /* Permet aux diapositives d'être côte à côte */
+    transition: transform 0.5s ease-in-out; /* Animation pour le défilement */
+}
+
+.slide {
+    min-width: 100%; /* Chaque diapositive prend toute la largeur du conteneur */
+    box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px 8px 0 0; /* Coins arrondis pour l'image */
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2em;
+    border-radius: 0 0 8px 8px; /* Coins arrondis pour la légende */
+}
+
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 10px;
+    box-sizing: border-box;
+    pointer-events: none; /* Permet de cliquer à travers pour atteindre les images */
+}
+
+.nav-button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.5em;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    pointer-events: all; /* Rétablit les événements de clic pour les boutons */
+}
+
+.nav-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.dot.active {
+    background-color: #3498db; /* Couleur du point actif */
+    transform: scale(1.2);
+}
+
+
+
+   
+  
+
+</style>
+</body>  
+</html>
